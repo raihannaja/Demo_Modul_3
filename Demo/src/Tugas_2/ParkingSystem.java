@@ -37,10 +37,20 @@ public class ParkingSystem {
     }
 
     /** Menghitung dan menampilkan total biaya parkir
+     * tambah fitur denda
      * */
     public void calculateFee() {
-        System.out.println("Total biaya parkir: Rp" + (session.getDuration() * getParkingRate()));
+        double total = session.getDuration() * getParkingRate();
+
+        // 🔹 Fitur tambahan sederhana: biaya denda jika lebih dari 5 jam
+        if (session.getDuration() > 5) {
+            total += 2000;
+            System.out.println("Denda Rp2000 karena durasi lebih dari 5 jam.");
+        }
+
+        System.out.println("Total biaya parkir: Rp" + total);
     }
+
 
     /** Menampilkan laporan data parkir kendaraan */
     public void displayParkingReport() {
